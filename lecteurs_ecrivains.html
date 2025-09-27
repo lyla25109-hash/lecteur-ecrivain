@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecteurs & Écrivains</title>
+<style>
+  body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f5f5f5; color:#111; }
+  header { background:#6b5b95; color:white; padding:20px; text-align:center; }
+  header h1 { margin:0; }
+  nav { display:flex; justify-content:center; gap:20px; background:#836fa9; padding:10px 0; }
+  nav a { color:white; text-decoration:none; font-weight:bold; }
+  nav a:hover { text-decoration:underline; }
+  .container { max-width:1000px; margin:20px auto; padding:0 20px; }
+  .story { background:white; padding:15px; margin-bottom:15px; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+  .story h2 { margin:0 0 5px 0; }
+  .story p { margin:5px 0; }
+  .btn { display:inline-block; padding:8px 12px; background:#6b5b95; color:white; border:none; border-radius:5px; cursor:pointer; text-decoration:none; }
+  .btn:hover { background:#5a497e; }
+  #reader { background:white; padding:20px; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1); margin-top:20px; }
+  #chapter-nav { display:flex; justify-content:space-between; margin-top:10px; }
+  footer { text-align:center; padding:15px; background:#836fa9; color:white; margin-top:30px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Lecteurs & Écrivains</h1>
+  <p>Un espace gratuit pour publier et lire des histoires</p>
+</header>
+
+<nav>
+  <a href="#home">Accueil</a>
+  <a href="#library">Bibliothèque</a>
+  <a href="#submit">Publier</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div class="container" id="home">
+  <h2>Bienvenue !</h2>
+  <p>Découvrez des histoires passionnantes ou publiez vos propres récits. Notre plateforme est gratuite et ouverte à tous les auteurs.</p>
+</div>
+
+<div class="container" id="library">
+  <h2>Bibliothèque</h2>
+
+  <div class="story">
+    <h2>Histoire 1: Aventures Magiques</h2>
+    <p>Auteur: Alice</p>
+    <p>Résumé: Une aventure incroyable à travers le monde magique...</p>
+    <button class="btn" onclick="openReader('story1')">Lire la suite</button>
+  </div>
+
+  <div class="story">
+    <h2>Histoire 2: Romance Moderne</h2>
+    <p>Auteur: Bob</p>
+    <p>Résumé: Une romance moderne pleine de rebondissements...</p>
+    <button class="btn" onclick="openReader('story2')">Lire la suite</button>
+  </div>
+</div>
+
+<div class="container" id="reader" style="display:none;">
+  <h2 id="chapter-title">Titre du chapitre</h2>
+  <p id="chapter-text">Texte du chapitre...</p>
+  <div id="chapter-nav">
+    <button class="btn" onclick="prevChapter()">Chapitre précédent</button>
+    <button class="btn" onclick="nextChapter()">Chapitre suivant</button>
+  </div>
+</div>
+
+<div class="container" id="submit">
+  <h2>Publier une histoire</h2>
+  <p>Pour publier vos histoires, créez un compte WordPress gratuit et utilisez votre rôle Auteur.</p>
+  <a href="https://wordpress.com/start" class="btn" target="_blank">Créer un compte gratuit</a>
+</div>
+
+<div class="container" id="contact">
+  <h2>Contact</h2>
+  <p>Pour toute question ou suggestion, envoyez-nous un message à : <strong>contact@lecteursecrivains.com</strong></p>
+</div>
+
+<footer>
+  &copy; 2025 Lecteurs & Écrivains - Tous droits réservés
+</footer>
+
+<script>
+  const stories = {
+    story1: [
+      {title: "Chapitre 1", text: "Le début de l'aventure magique..."},
+      {title: "Chapitre 2", text: "Alice découvre un monde mystérieux..."},
+      {title: "Chapitre 3", text: "Rencontre avec des créatures fantastiques..."}
+    ],
+    story2: [
+      {title: "Chapitre 1", text: "La rencontre inattendue de deux âmes..."},
+      {title: "Chapitre 2", text: "Les premiers obstacles et malentendus..."},
+      {title: "Chapitre 3", text: "Un amour qui s'affirme malgré tout..."}
+    ]
+  };
+
+  let currentStory = null;
+  let currentChapter = 0;
+
+  function openReader(storyId){
+    currentStory = storyId;
+    currentChapter = 0;
+    document.getElementById('reader').style.display = 'block';
+    showChapter();
+    window.scrollTo({ top: document.getElementById('reader').offsetTop - 20, behavior: 'smooth' });
+  }
+
+  function showChapter(){
+    const chapter = stories[currentStory][currentChapter];
+    document.getElementById('chapter-title').textContent = chapter.title;
+    document.getElementById('chapter-text').textContent = chapter.text;
+  }
+
+  function nextChapter(){
+    if(currentChapter < stories[currentStory].length - 1){
+      currentChapter++;
+      showChapter();
+    } else {
+      alert("C'est le dernier chapitre !");
+    }
+  }
+
+  function prevChapter(){
+    if(currentChapter > 0){
+      currentChapter--;
+      showChapter();
+    } else {
+      alert("C'est le premier chapitre !");
+    }
+  }
+</script>
+
+</body>
+</html>
